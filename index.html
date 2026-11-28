@@ -449,8 +449,9 @@
        mengunduh -- unduhan dari bingkai Google bersarang tidak bisa diandalkan di aplikasi
        terpasang. Diumumkan lewat unduh:true di atas. Hanya PDF/CSV, maks ~8 MB. */
     /* dashboard v1419 (pemilik: "udah excel tdk bisa"): + xlsx (Unduh Excel Kartu ID) + png (kartu ID); dulu dibuang diam-diam. */
+    /* dashboard v1446 (pemilik: "bisa ga buat barcode id per karyawan bisa diunduh"): + zip (Unduh semua QR Kartu ID). */
     if (d.jenis === 'unduh' && typeof d.data === 'string' && d.data.length < 11000000 && typeof d.nama === 'string' &&
-        /^(application\/pdf|text\/csv|image\/png|application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet)$/.test(String(d.mime || ''))) {
+        /^(application\/pdf|text\/csv|image\/png|application\/zip|application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet)$/.test(String(d.mime || ''))) {
       try {
         var bin = atob(d.data), buf = new Uint8Array(bin.length);
         for (var ib = 0; ib < bin.length; ib++) buf[ib] = bin.charCodeAt(ib);
